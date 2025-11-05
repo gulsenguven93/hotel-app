@@ -1,0 +1,53 @@
+<app-home [showWelcome]="false"></app-home>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="card-title mb-0">Make a Reservation</h2>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+                        <div class="mb-3">
+                            <label for="checkInDate" class="form-label">Check-In Date:</label>
+                            <input type="date" class="form-control" formControlName="checkInDate" [class.is-invalid]="reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched">
+                            <div class="invalid-feedback" *ngIf="reservationForm.get('checkInDate')?.invalid && reservationForm.get('checkInDate')?.touched">Check-In Date is required</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="checkOutDate" class="form-label">Check-Out Date:</label>
+                            <input type="date" class="form-control" formControlName="checkOutDate" [class.is-invalid]="reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched">
+                            <div class="invalid-feedback" *ngIf="reservationForm.get('checkOutDate')?.invalid && reservationForm.get('checkOutDate')?.touched">Check-Out Date is required</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="guestName" class="form-label">Guest Name:</label>
+                            <input type="text" class="form-control" formControlName="guestName" [class.is-invalid]="reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched">
+                            <div class="invalid-feedback" *ngIf="reservationForm.get('guestName')?.invalid && reservationForm.get('guestName')?.touched">Guest Name is required</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="guestEmail" class="form-label">Guest Email:</label>
+                            <input type="email" class="form-control" formControlName="guestEmail" [class.is-invalid]="reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched">
+                            <div class="invalid-feedback" *ngIf="reservationForm.get('guestEmail')?.invalid && reservationForm.get('guestEmail')?.touched">
+                                <div *ngIf="reservationForm.get('guestEmail')?.errors?.['required']">Guest Email is required</div>
+                                <div *ngIf="reservationForm.get('guestEmail')?.errors?.['email']">Guest Email is invalid</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="roomNumber" class="form-label">Room Number:</label>
+                            <input type="text" class="form-control" formControlName="roomNumber" [class.is-invalid]="reservationForm.get('roomNumber')?.invalid && reservationForm.get('roomNumber')?.touched">
+                            <div class="invalid-feedback" *ngIf="reservationForm.get('roomNumber')?.invalid && reservationForm.get('roomNumber')?.touched">Room Number is required</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="button" class="btn btn-secondary me-md-2" routerLink="/list">Cancel</button>
+                            <button type="submit" class="btn btn-primary" [disabled]="reservationForm.invalid">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
