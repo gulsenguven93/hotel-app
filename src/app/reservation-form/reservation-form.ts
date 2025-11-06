@@ -16,9 +16,8 @@ import { Home } from '../home/home';
 })
 export class ReservationForm  implements OnInit{
 
-  reservationForm: FormGroup = new FormGroup({ 
-
-  });
+  reservationForm: FormGroup = new FormGroup({});
+  id?: string | number;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -35,12 +34,16 @@ export class ReservationForm  implements OnInit{
       guestEmail: ['', [Validators.required, Validators.email]],
       roomNumber: ['', Validators.required]
     });
+
     let id = this.activatedRoute.snapshot.params['id'];
+   
+    
     if (id) {
-      let reservation = this.reservationService.getReservation(id);
-      if (reservation) {
-        this.reservationForm.patchValue(reservation);
-      }
+      this.reservationService.getReservation(id).subscribe(reservation => {
+        if (reservation) {
+          this.reservationForm.patchValue(reservation);
+        }
+      });
     }
   }
   onSubmit() {
@@ -48,12 +51,16 @@ export class ReservationForm  implements OnInit{
       let reservation: Reservation = this.reservationForm.value;
       let id = this.activatedRoute.snapshot.params['id'];
       if (id) {
-        this.reservationService.updateReservation(id, reservation);
+        this.reservationService.updateReservation(id, reservation).subscribe(() => {
+          console.log('Reservation updated successfully');
+        });
         
       }
       else {
 
-        this.reservationService.addReservation(reservation);
+        this.reservationService.addReservation(reservation).subscribe(() => {
+          console.log('Reservation added successfully');
+        });
       }
      this.router.navigate(['/list']);
     }
